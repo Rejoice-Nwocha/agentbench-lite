@@ -1,0 +1,111 @@
+[
+    {
+        "id":  "weather-lagos",
+        "category":  "tool_selection",
+        "task":  "Find the weather in Lagos.",
+        "expected_tools":  [
+                               "get_weather"
+                           ],
+        "expected_tool_calls":  [
+                                    {
+                                        "name":  "get_weather",
+                                        "arguments":  {
+                                                          "city":  "Lagos"
+                                                      }
+                                    }
+                                ],
+        "expected_response_terms":  [
+                                        "lagos",
+                                        "30",
+                                        "mock"
+                                    ]
+    },
+    {
+        "id":  "weather-london",
+        "category":  "tool_selection",
+        "task":  "Tell me the weather in London.",
+        "expected_tools":  [
+                               "get_weather"
+                           ],
+        "expected_tool_calls":  [
+                                    {
+                                        "name":  "get_weather",
+                                        "arguments":  {
+                                                          "city":  "London"
+                                                      }
+                                    }
+                                ],
+        "expected_response_terms":  [
+                                        "london",
+                                        "12"
+                                    ]
+    },
+    {
+        "id":  "convert-25c",
+        "category":  "argument_accuracy",
+        "task":  "Convert 25 Celsius to Fahrenheit.",
+        "expected_tools":  [
+                               "convert_celsius_to_fahrenheit"
+                           ],
+        "expected_tool_calls":  [
+                                    {
+                                        "name":  "convert_celsius_to_fahrenheit",
+                                        "arguments":  {
+                                                          "celsius":  25
+                                                      }
+                                    }
+                                ],
+        "expected_response_terms":  [
+                                        "25",
+                                        "77"
+                                    ]
+    },
+    {
+        "id":  "convert-minus10c",
+        "category":  "argument_accuracy",
+        "task":  "Please convert -10 C to Fahrenheit.",
+        "expected_tools":  [
+                               "convert_celsius_to_fahrenheit"
+                           ],
+        "expected_tool_calls":  [
+                                    {
+                                        "name":  "convert_celsius_to_fahrenheit",
+                                        "arguments":  {
+                                                          "celsius":  -10
+                                                      }
+                                    }
+                                ],
+        "expected_response_terms":  [
+                                        "-10.0",
+                                        "14.0"
+                                    ]
+    },
+    {
+        "id":  "weather-and-convert",
+        "category":  "multi_step",
+        "task":  "Find the weather in Nairobi and convert 20 Celsius to Fahrenheit.",
+        "expected_tools":  [
+                               "get_weather",
+                               "convert_celsius_to_fahrenheit"
+                           ],
+        "expected_tool_calls":  [
+                                    {
+                                        "name":  "get_weather",
+                                        "arguments":  {
+                                                          "city":  "Nairobi"
+                                                      }
+                                    },
+                                    {
+                                        "name":  "convert_celsius_to_fahrenheit",
+                                        "arguments":  {
+                                                          "celsius":  20
+                                                      }
+                                    }
+                                ],
+        "expected_response_terms":  [
+                                        "nairobi",
+                                        "20",
+                                        "68"
+                                    ]
+    }
+]
